@@ -1,4 +1,18 @@
+<div align="center">
+
 # post
+
+**An agent-first inbox that briefs you, sorts your mail and drafts replies you approve, over IMAP and SMTP.**<br>
+The mail of [Agent OS](https://github.com/abzu-studio/agent-os), on its own.
+
+[![Release](https://img.shields.io/github/v/release/abzu-studio/mini-releases-post?label=release&color=3341c9&style=flat-square)](https://github.com/abzu-studio/mini-releases-post/releases/latest)
+[![Signed](https://img.shields.io/badge/builds-signed-3341c9?style=flat-square)](https://github.com/abzu-studio/agent-os/blob/main/docs/supply-chain.md#tool-releases)
+[![Rust](https://img.shields.io/badge/rust-LTO-0c1117?style=flat-square)](https://github.com/abzu-studio/agent-os/tree/main/tools/crates/post)
+[![License: MIT](https://img.shields.io/badge/license-MIT-0c1117?style=flat-square)](LICENSE)
+
+[Install](#install) · [Releases](https://github.com/abzu-studio/mini-releases-post/releases) · [Agent OS](https://github.com/abzu-studio/agent-os) · [Issues](https://github.com/abzu-studio/agent-os/issues)
+
+</div>
 
 Mail for Agent OS (module `post`), agent first. When you ask (`b`), your AI
 agent reads new mail, sorts it and writes a one-line brief for each; `d` has it
@@ -118,3 +132,23 @@ post sync ─────┘                                    └─ your agen
   `done|delete|later|focus|fyi|filed <id>`, `undo`, `open|files <id>`,
   `draft <id> <json>`, `redraft <id> <tone>`, `send <id>`, `new <json>`, `fileall`.
   The companion's Post tab talks the same protocol through deck.
+
+## Install
+
+In [Agent OS](https://github.com/abzu-studio/agent-os) it is already there. On its own, on any x86-64 Linux with
+a Wayland desktop: download the latest release, check its signature against
+the Agent OS release key, and put it on your `PATH`.
+
+```sh
+u=https://github.com/abzu-studio/mini-releases-post/releases/latest/download
+curl -fLO $u/post-x86_64.tar.gz -fLO $u/SHA256SUMS -fLO $u/SHA256SUMS.sig
+curl -fLo release-signers https://raw.githubusercontent.com/abzu-studio/agent-os/main/.github/release-signers
+ssh-keygen -Y verify -f release-signers -I release@agent-os -n file -s SHA256SUMS.sig < SHA256SUMS && sha256sum -c --ignore-missing SHA256SUMS
+tar xf post-x86_64.tar.gz && install -Dm755 -t ~/.local/bin post/post
+```
+
+## Source
+
+This repository is a read-only mirror of
+[`tools/crates/post`](https://github.com/abzu-studio/agent-os/tree/main/tools/crates/post), updated on every change
+to it. Issues, ideas and pull requests go to [Agent OS](https://github.com/abzu-studio/agent-os).
